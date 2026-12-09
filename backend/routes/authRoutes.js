@@ -14,10 +14,11 @@ function signToken(userId, rememberMe = false) {
 }
 
 function setTokenCookie(res, token, rememberMe = false) {
+  const isProd = process.env.NODE_ENV === "production";
   res.cookie("unfazed_token", token, {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    sameSite: isProd ? "none" : "lax",
+    secure: isProd,
     maxAge: (rememberMe ? 30 : 7) * 24 * 60 * 60 * 1000
   });
 }
@@ -115,7 +116,12 @@ router.post("/login", async (req, res) => {
 });
 
 router.post("/logout", (_req, res) => {
-  res.clearCookie("unfazed_token");
+  const isProd = process.env.NODE_ENV === "production";
+  res.clearCookie("unfazed_token", {
+    httpOnly: true,
+    sameSite: isProd ? "none" : "lax",
+    secure: isProd
+  });
   res.json({ ok: true });
 });
 

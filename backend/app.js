@@ -44,6 +44,10 @@ export async function ensureReady() {
   }
 }
 
+app.get("/", (_req, res) => {
+  res.json({ ok: true, service: "Unfazed Therapy Hub API" });
+});
+
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "Unfazed Therapy Hub API" });
 });
