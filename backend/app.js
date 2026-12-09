@@ -17,21 +17,27 @@ const app = express();
 const allowedOrigins = [
   process.env.CLIENT_URL,
   process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+  "https://unfazedweb.vercel.app",
   "http://localhost:5173",
-  "http://127.0.0.1:5173"
+  "http://127.0.0.1:5173",
+  "http://localhost:4173",
+  "http://127.0.0.1:4173"
 ].filter(Boolean);
 
-app.use(
-  cors({
-    origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
-        return callback(null, true);
-      }
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
       return callback(null, true);
-    },
-    credentials: true
-  })
-);
+    }
+    return callback(null, true);
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 
@@ -50,6 +56,17 @@ app.get("/", (_req, res) => {
 
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "Unfazed Therapy Hub API" });
+});
+
+app.use("/api", async (req, res, next) => {
+  if (req.path === "/health") return next();
+  try {
+    await ensureReady();
+    next();
+  } catch (err) {
+    console.error("Database readiness error:", err.message);
+    res.status(503).json({ ok: false, error: "Database temporarily unavailable. Please try again." });
+  }
 });
 
 app.use("/api/auth", authRoutes);
