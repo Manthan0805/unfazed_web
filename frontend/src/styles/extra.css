@@ -281,6 +281,24 @@
   color: #789486;
 }
 
+@media (max-width: 1050px) {
+  .unfazed-therapists-card .therapist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 24px;
+  }
+
+  .unfazed-footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .unfazed-footer-brand {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+}
+
 @media (max-width: 900px) {
   .head {
     height: auto;
@@ -296,21 +314,171 @@
   .navbar {
     height: auto;
     padding: 12px 4%;
-    gap: 12px;
+    gap: 10px;
   }
 
-  .nav-links {
-    gap: 14px;
+  .logo img {
+    width: 145px;
+  }
+
+  header nav.nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 10px 14px;
     flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid rgba(46, 74, 59, 0.14);
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    padding: 6px 10px;
   }
 
   .nav-actions {
     gap: 8px;
+  }
+
+  .login-btn,
+  .signup-btn {
+    padding: 9px 15px;
+    font-size: 12px;
+  }
+
+  .hero-section {
+    flex-direction: column;
+    min-height: auto;
+    padding: 38px 5% 44px;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-trust {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-therapist {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .impact-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .impact-card {
+    border-right: none;
+    border-bottom: 1px solid #dfc9ad;
+    padding: 18px 12px;
+  }
+
+  .impact-card:nth-last-child(-n + 2) {
+    border-bottom: none;
   }
 }
 
 @media (max-width: 850px) {
   .uf-dashboard-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-content h1 {
+    font-size: 40px;
+    line-height: 1.05;
+  }
+
+  .hero-buttons a {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .therapist-image {
+    height: 260px;
+  }
+
+  .unfazed-therapists-card {
+    padding: 42px 18px;
+  }
+
+  .unfazed-therapists-card .therapist-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .unfazed-impact {
+    padding: 52px 18px;
+  }
+
+  .impact-heading h2 {
+    font-size: 32px;
+  }
+
+  .impact-card h3 {
+    font-size: 34px;
+  }
+
+  .unfazed-footer {
+    padding: 36px 20px 22px;
+  }
+
+  .unfazed-footer-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .unfazed-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .uf-dashboard,
+  .uf-info-page {
+    padding: 36px 18px 65px;
+  }
+
+  .uf-panel {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 14px;
+  }
+
+  .logo img {
+    width: 125px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+
+  .login-btn,
+  .signup-btn {
+    padding: 8px 12px;
+    font-size: 12px;
   }
 }
