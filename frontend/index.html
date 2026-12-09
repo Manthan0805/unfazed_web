@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/image.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Talk. Heal. Grow. — Unfazed Therapy Hub is your safe space for mental peace and professional online therapy."
+    />
     <title>Unfazed Therapy Hub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +17,173 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="head" id="top">
+        <p>
+          Your Mental Health Matters —
+          <span>Take the First Step Towards a Happier You.</span>
+        </p>
+      </div>
+
+      <header class="navbar">
+        <div class="logo">
+          <a href="/">
+            <img src="/image.png" alt="Unfazed Logo" />
+          </a>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/">Home</a>
+          <a href="/about">About Us</a>
+          <a href="/therapists">Find A Therapist</a>
+          <a href="/faqs">FAQs</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/login" class="login-btn">Log In</a>
+          <a href="/signup" class="signup-btn">Sign Up</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero-section">
+          <div class="hero-content">
+            <p class="hero-label">YOUR MENTAL WELLNESS PARTNER</p>
+            <h1>
+              Feel Calm.<br />
+              Live <span>Better.</span>
+            </h1>
+            <p class="hero-description">
+              Talk. Heal. Grow. — with Unfazed, your safe space for mental peace
+              and professional therapy.
+            </p>
+            <div class="hero-buttons">
+              <a href="/therapists" class="hero-primary-btn">
+                Find A Therapist <span>→</span>
+              </a>
+              <a href="/about" class="hero-secondary-btn">
+                <span class="play-icon">▶</span>
+                Learn More
+              </a>
+            </div>
+            <div class="hero-trust">
+              <p>
+                Trusted by 10,000+ people<br />
+                for better mental health
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-therapist">
+            <div class="therapist-card">
+              <div class="therapist-image">
+                <img src="/ashmita.jpg" alt="Dr. Ashmita Singh" />
+                <div class="available-status">
+                  <span></span>
+                  Available
+                </div>
+              </div>
+              <div class="therapist-info">
+                <h3>Dr. Ashmita Singh</h3>
+                <p>Clinical Psychologist</p>
+                <div class="therapist-rating">
+                  <span>★</span> 4.9 <small>Professional Therapist</small>
+                </div>
+                <div class="therapist-bottom">
+                  <span>Unfazed Therapist</span>
+                  <a href="/therapists">View Profile →</a>
+                </div>
+              </div>
+            </div>
+            <div class="hero-note">
+              Your journey towards<br />
+              a healthier mind starts here.
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-section">
+          <div class="stats-container">
+            <div class="stat-box">
+              <h2 class="counter">8000+</h2>
+              <p>
+                Clients across India, USA, Canada, Australia,<br />
+                Singapore, UAE, UK, Europe
+              </p>
+            </div>
+            <div class="stat-box">
+              <h2 class="counter">4.9/5</h2>
+              <p>Average therapist</p>
+            </div>
+            <div class="stat-box">
+              <h2 class="counter">30000+</h2>
+              <p>Sessions completed</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="unfazed-how-section">
+          <div class="unfazed-how-layout">
+            <div class="unfazed-how-intro">
+              <span class="unfazed-how-subtitle">HOW IT WORKS</span>
+              <h2>How It Works</h2>
+              <p>
+                Unfazed is a platform that connects you with professional
+                therapists for online therapy sessions.
+              </p>
+              <p>Here's how it works:</p>
+            </div>
+            <div class="unfazed-how-cards">
+              <div class="unfazed-how-card">
+                <div class="unfazed-how-icon">💭</div>
+                <h3>Understand Your Feelings</h3>
+                <p>
+                  Explore what's been on your mind, what feels overwhelming, and
+                  what you wish you could change. Every feeling deserves to be
+                  understood.
+                </p>
+              </div>
+              <div class="unfazed-how-card">
+                <div class="unfazed-how-icon">🤝</div>
+                <h3>Find Your Right Support</h3>
+                <p>
+                  Connect with a professional who considers your experiences,
+                  concerns, and personal needs to help you feel comfortable
+                  opening up.
+                </p>
+              </div>
+              <div class="unfazed-how-card">
+                <div class="unfazed-how-icon">☀️</div>
+                <h3>Make Time For Yourself</h3>
+                <p>
+                  Choose a session that fits your routine and take a step
+                  towards prioritising yourself, without putting everything else
+                  on hold.
+                </p>
+              </div>
+              <div class="unfazed-how-card">
+                <div class="unfazed-how-icon">🌱</div>
+                <h3>Grow At Your Own Pace</h3>
+                <p>
+                  Build healthier perspectives, recognise your patterns, and
+                  develop ways to navigate life's challenges with greater
+                  confidence.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="unfazed-footer">
+        <div class="unfazed-footer-bottom">
+          <p>
+            © 2026 Unfazed. All rights reserved. <span>|</span> Designed with
+            care for a kinder, healthier mind.
+          </p>
+        </div>
+      </footer>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

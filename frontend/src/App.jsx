@@ -1,5 +1,5 @@
-import React from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
@@ -14,9 +14,33 @@ import AccountPage from "./pages/AccountPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import InfoPage, { ForgotPasswordPage } from "./pages/InfoPage.jsx";
 
+const PAGE_TITLES = {
+  "/": "Unfazed Therapy Hub",
+  "/about": "Know More about Unfazed Therapy Hub",
+  "/therapists": "Explore Therapists - Unfazed Therapy Hub",
+  "/book": "Book a Session - Unfazed Therapy Hub",
+  "/faqs": "FAQs - Unfazed Therapy Hub",
+  "/login": "Login - Unfazed Therapy Hub",
+  "/signup": "Sign up - Unfazed Therapy Hub",
+  "/account": "My Account - Unfazed Therapy Hub",
+  "/contact": "Contact Us - Unfazed Therapy Hub",
+  "/forgot-password": "Reset Password - Unfazed Therapy Hub"
+};
+
+function RouteTitleManager() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[pathname] || "Unfazed Therapy Hub";
+  }, [pathname]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <>
+      <RouteTitleManager />
       <ScrollToTop />
       <Navbar />
       <Routes>

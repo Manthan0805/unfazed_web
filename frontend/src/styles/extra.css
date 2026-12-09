@@ -274,6 +274,41 @@
   background: #3d624e;
 }
 
+.uf-results-count {
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #789486;
+}
+
+@media (max-width: 900px) {
+  .head {
+    height: auto;
+    max-height: none;
+    padding: 6px 12px;
+  }
+
+  .head p {
+    line-height: 1.45;
+    font-size: 12px;
+  }
+
+  .navbar {
+    height: auto;
+    padding: 12px 4%;
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+}
+
 @media (max-width: 850px) {
   .uf-dashboard-grid {
     grid-template-columns: 1fr;

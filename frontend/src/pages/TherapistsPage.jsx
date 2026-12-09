@@ -171,7 +171,12 @@ export default function TherapistsPage() {
         </div>
 
         <div className="uft-results-heading">
-          <h3>Meet your potential therapist</h3>
+          <h3>
+            Meet your potential therapist{" "}
+            <span className="uf-results-count">
+              ({filteredTherapists.length})
+            </span>
+          </h3>
         </div>
 
         <div className="uft-therapist-grid" id="uft-therapist-grid">

@@ -27,7 +27,7 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <nav className="nav-links">
+        <nav className="nav-links" aria-label="Primary Navigation">
           <NavLink to="/" end>
             Home
           </NavLink>

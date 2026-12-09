@@ -1,33 +1,60 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api/client.js";
 import { FALLBACK_REVIEWS, FALLBACK_THERAPISTS } from "../data/fallbackData.js";
 
 function AnimatedStat({ target, suffix, isDecimal }) {
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(target);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const ref = useRef(null);
 
   useEffect(() => {
-    let frameId;
-    const duration = 900;
-    const start = performance.now();
+    const el = ref.current;
+    if (!el || hasAnimated) return;
 
-    function step(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = target * eased;
-      setValue(current);
-      if (progress < 1) {
-        frameId = requestAnimationFrame(step);
+    let frameId;
+    function runAnimation() {
+      setHasAnimated(true);
+      const duration = 900;
+      const start = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setValue(target * eased);
+        if (progress < 1) {
+          frameId = requestAnimationFrame(step);
+        }
       }
+
+      frameId = requestAnimationFrame(step);
     }
 
-    frameId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frameId);
-  }, [target]);
+    if (typeof IntersectionObserver === "undefined") {
+      runAnimation();
+      return () => cancelAnimationFrame(frameId);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          runAnimation();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frameId);
+    };
+  }, [target, hasAnimated]);
 
   const formatted = isDecimal ? value.toFixed(1) : Math.round(value);
   return (
-    <h2 className="counter">
+    <h2 className="counter" ref={ref}>
       {formatted}
       {suffix}
     </h2>
