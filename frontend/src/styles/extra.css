@@ -1,0 +1,281 @@
+.uf-status-msg {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.uf-status-error {
+  background: #fdf2f2;
+  color: #a43a32;
+  border: 1px solid #f0c8c5;
+}
+
+.uf-status-success {
+  background: #edf5ec;
+  color: #2e4a3b;
+  border: 1px solid #c9d6c8;
+}
+
+.uf-newsletter-feedback {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #f5c9a9;
+}
+
+.uf-newsletter-feedback.is-error {
+  color: #ffb4ab;
+}
+
+.ubk-time.ubk-time-booked {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.uf-dashboard {
+  width: 100%;
+  min-height: 70vh;
+  padding: 55px 5% 90px;
+  background-color: #f8f7f1;
+  color: #1f2937;
+}
+
+.uf-dashboard-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.uf-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.uf-dashboard-header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 3.6vw, 48px);
+  color: #1f2937;
+  margin-top: 10px;
+}
+
+.uf-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.uf-panel {
+  background: #ffffff;
+  border: 1px solid #e6e9e0;
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.uf-panel h2 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  color: #2e4a3b;
+  margin-bottom: 18px;
+}
+
+.uf-booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.uf-booking-card {
+  border: 1px solid #e6e9e0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: #fcfdfb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.uf-booking-meta h3 {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.uf-booking-meta p {
+  font-size: 13px;
+  color: #555b57;
+  line-height: 1.6;
+}
+
+.uf-booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.uf-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.uf-badge-confirmed {
+  background: #e7eee5;
+  color: #2e4a3b;
+}
+
+.uf-badge-cancelled {
+  background: #f6e7e6;
+  color: #9e3a32;
+}
+
+.uf-cancel-btn {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #d5b9b6;
+  background: #fff;
+  color: #9e3a32;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uf-cancel-btn:hover {
+  background: #fdf2f2;
+}
+
+.uf-info-page {
+  width: 100%;
+  min-height: 65vh;
+  padding: 65px 5% 90px;
+  background: #f8f7f1;
+  color: #1f2937;
+}
+
+.uf-info-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.uf-info-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  color: #789486;
+  text-transform: uppercase;
+}
+
+.uf-info-inner h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 4vw, 54px);
+  color: #1f2937;
+  margin: 14px 0 18px;
+  line-height: 1.15;
+}
+
+.uf-info-lead {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #555b57;
+  margin-bottom: 34px;
+}
+
+.uf-info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.uf-info-card {
+  background: #ffffff;
+  border: 1px solid #e6e9e0;
+  border-radius: 18px;
+  padding: 26px;
+}
+
+.uf-info-card h2,
+.uf-info-card h3 {
+  font-family: Georgia, serif;
+  color: #2e4a3b;
+  margin-bottom: 10px;
+}
+
+.uf-info-card p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #555b57;
+}
+
+.uf-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.uf-form-stack label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2e4a3b;
+}
+
+.uf-form-stack input,
+.uf-form-stack select,
+.uf-form-stack textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dde5da;
+  border-radius: 10px;
+  background: #fcfdfb;
+  font: inherit;
+  font-size: 14px;
+  color: #1f2937;
+  outline: none;
+}
+
+.uf-form-stack input:focus,
+.uf-form-stack select:focus,
+.uf-form-stack textarea:focus {
+  border-color: #2e4a3b;
+}
+
+.uf-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 30px;
+  background: #2e4a3b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.uf-primary-btn:hover {
+  background: #3d624e;
+}
+
+@media (max-width: 850px) {
+  .uf-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
