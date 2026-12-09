@@ -17,6 +17,7 @@ function setTokenCookie(res, token, rememberMe = false) {
   res.cookie("unfazed_token", token, {
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     maxAge: (rememberMe ? 30 : 7) * 24 * 60 * 60 * 1000
   });
 }
